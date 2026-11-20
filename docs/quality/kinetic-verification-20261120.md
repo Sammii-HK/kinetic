@@ -18,9 +18,9 @@ The 25 actual studies now have search, category controls, empty-state recovery a
 
 ## Source and automated evidence
 
-Baseline, re-scanned directly from committed source: five blocking icon findings and eight icon-data review candidates. Final guard: zero blocking findings and zero review candidates. Guard and its ten regression tests are included in normal lint/check scripts without exemptions.
+Baseline, re-scanned directly from committed source: five blocking icon findings and eight icon-data review candidates. Final guard: zero blocking findings and zero review candidates. Guard and its eleven regression tests are included in normal lint/check scripts without exemptions.
 
-Thirteen tests pass: ten shared icon-guard regressions plus three meaningful control regressions covering selected countdown duration, boundary/throttling behaviour and immutable bounded keyboard reorder. TypeScript, ESLint and the static production build pass. Dependency audit reports zero vulnerabilities with Next/ESLint config 16.4.6 and the existing Framer Motion major.
+Fourteen tests pass: eleven shared icon-guard regressions plus three meaningful control regressions covering selected countdown duration, boundary/throttling behaviour and immutable bounded keyboard reorder. TypeScript, ESLint and the static production build pass. Dependency audit reports zero vulnerabilities with Next/ESLint config 16.4.6 and the existing Framer Motion major.
 
 ## Actual browser evidence
 
@@ -45,3 +45,5 @@ These are local tool states, not deployed screenshots.
 ## Limits
 
 The countdown was sampled for a five-second run; longer background-tab behaviour and every duration/interaction combination were not exhaustively timed. Filter changes reset a removed demo's local state. First-view deferral retains a demo once visited, so it is not a complete long-session animation budget. Pointer-specific visual effects retain their pointer affordances; this is not a complete assistive-technology audit of all 25 studies. No release or all-projects-complete claim is made.
+
+Guard-only follow-up: inline HTML scripts/styles are classified as source rather than visible text; 11 shared regressions plus three controls tests pass. Source gate and types pass without repeating unchanged UI or production build checks.
