@@ -1,28 +1,32 @@
 "use client";
 
-import { motion, useSpring, useTransform } from "framer-motion";
-import { useState, useEffect, useCallback } from "react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+
+import { countdownAt } from "../lib/countdown";
 
 export default function CountdownRing() {
   const [duration, setDuration] = useState(10);
   const [running, setRunning] = useState(false);
-  const progress = useSpring(1, { stiffness: 50, damping: 20, restDelta: 0.005 });
+  const progress = useMotionValue(1);
+  const startedAt = useRef(0);
   const display = useTransform(progress, (v) => Math.ceil(v * duration));
   const strokeDashoffset = useTransform(progress, (v) => 283 * (1 - v));
 
-  const start = useCallback(() => {
-    progress.set(1);
+  const start = () => {
+    startedAt.current = performance.now();
+    progress.jump(1);
     setRunning(true);
-    progress.set(0);
-  }, [progress]);
-
+  };
   useEffect(() => {
     if (!running) return;
-    const unsub = progress.on("change", (v) => {
-      if (v <= 0.01) setRunning(false);
-    });
-    return unsub;
-  }, [running, progress]);
+    const timer = window.setInterval(() => {
+      const value = countdownAt(duration, startedAt.current, performance.now());
+      progress.jump(value.fraction);
+      if (value.complete) setRunning(false);
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [running, duration, progress]);
 
   const reset = () => {
     setRunning(false);
@@ -31,16 +35,25 @@ export default function CountdownRing() {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-5 p-4">
-      <div className="relative w-40 h-40">
+      <div
+        className="relative w-40 h-40"
+        role="timer"
+        aria-label={`${duration}-second countdown`}
+      >
+        <span className="sr-only">{running ? "Running" : "Stopped"}</span>
         <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
           <circle
-            cx="50" cy="50" r="45"
+            cx="50"
+            cy="50"
+            r="45"
             fill="none"
             stroke="rgba(255,255,255,0.05)"
             strokeWidth="4"
           />
           <motion.circle
-            cx="50" cy="50" r="45"
+            cx="50"
+            cy="50"
+            r="45"
             fill="none"
             stroke="url(#ringGrad)"
             strokeWidth="4"
@@ -82,7 +95,11 @@ export default function CountdownRing() {
         {[5, 10, 30].map((d) => (
           <button
             key={d}
-            onClick={() => { setDuration(d); reset(); }}
+            aria-pressed={duration === d}
+            onClick={() => {
+              setDuration(d);
+              reset();
+            }}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               duration === d
                 ? "bg-white/20 text-white"

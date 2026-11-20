@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState, useEffect, useCallback } from "react";
 
 const PHRASES = [
@@ -13,6 +13,7 @@ const PHRASES = [
 export default function Typewriter() {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const phrase = PHRASES[phraseIndex];
@@ -22,7 +23,7 @@ export default function Typewriter() {
       if (charIndex < phrase.length) {
         setCharIndex((c) => c + 1);
       } else {
-        setTimeout(() => setDeleting(true), 1500);
+        setDeleting(true);
         return;
       }
     } else {
@@ -36,10 +37,16 @@ export default function Typewriter() {
   }, [charIndex, deleting, phrase.length]);
 
   useEffect(() => {
-    const speed = deleting ? 30 : 50 + Math.random() * 40;
+    if (paused) return;
+    const speed =
+      !deleting && charIndex === phrase.length
+        ? 1500
+        : deleting
+          ? 30
+          : 50 + Math.random() * 40;
     const timer = setTimeout(tick, speed);
     return () => clearTimeout(timer);
-  }, [tick, deleting]);
+  }, [tick, deleting, paused, charIndex, phrase.length]);
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-6">
@@ -47,18 +54,32 @@ export default function Typewriter() {
         {phrase.slice(0, charIndex)}
         <motion.span
           animate={{ opacity: [1, 0] }}
-          transition={{ repeat: Infinity, duration: 0.6, repeatType: "reverse" }}
+          transition={{
+            repeat: Infinity,
+            duration: 0.6,
+            repeatType: "reverse",
+          }}
           className="inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle"
         />
       </div>
 
+      <button
+        aria-pressed={paused}
+        onClick={() => setPaused((value) => !value)}
+        className="text-xs text-white/60 px-3 rounded-full bg-white/5"
+      >
+        {paused ? "Resume typing" : "Pause typing"}
+      </button>
       <div className="flex gap-1.5">
         {PHRASES.map((_, i) => (
           <div
             key={i}
             className="w-1.5 h-1.5 rounded-full transition-colors"
             style={{
-              backgroundColor: i === phraseIndex ? "rgba(59,130,246,0.8)" : "rgba(255,255,255,0.1)",
+              backgroundColor:
+                i === phraseIndex
+                  ? "rgba(59,130,246,0.8)"
+                  : "rgba(255,255,255,0.1)",
             }}
           />
         ))}

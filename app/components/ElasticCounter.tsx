@@ -1,5 +1,6 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { useState, useEffect } from "react";
 
@@ -47,17 +48,18 @@ export default function ElasticCounter() {
 
       <div className="flex gap-3">
         <button
+          aria-label="Decrease count"
           onClick={() => setCount((c) => Math.max(0, c - 1))}
           className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 text-white/60 text-lg transition-colors"
         >
-          −
+          <Minus size={18} aria-hidden/>
         </button>
         <button
+          aria-label="Increase count"
           onClick={() => setCount((c) => c + 1)}
           className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 text-white/60 text-lg transition-colors"
         >
-          +
-        </button>
+          <Plus size={18} aria-hidden/>        </button>
       </div>
     </div>
   );

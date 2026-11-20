@@ -4,9 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 const COLOURS = [
-  "#ef4444", "#f97316", "#eab308", "#22c55e",
-  "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899",
-  "#14b8a6", "#f43f5e", "#a855f7", "#6366f1",
+  "#ef4444",
+  "#f97316",
+  "#eab308",
+  "#22c55e",
+  "#06b6d4",
+  "#3b82f6",
+  "#8b5cf6",
+  "#ec4899",
+  "#14b8a6",
+  "#f43f5e",
+  "#a855f7",
+  "#6366f1",
 ];
 
 function shuffle<T>(arr: T[]): T[] {
@@ -20,7 +29,7 @@ function shuffle<T>(arr: T[]): T[] {
 
 export default function LayoutShuffle() {
   const [items, setItems] = useState(() =>
-    COLOURS.map((colour, i) => ({ id: `tile-${i}`, colour }))
+    COLOURS.map((colour, i) => ({ id: `tile-${i}`, colour })),
   );
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -39,8 +48,10 @@ export default function LayoutShuffle() {
         {/* Grid */}
         <div className="grid grid-cols-4 gap-2 h-full">
           {items.map((item) => (
-            <motion.div
+            <motion.button
               key={item.id}
+              id={item.id}
+              aria-label={`Expand colour tile ${item.id.replace("tile-", "")}`}
               layoutId={item.id}
               onClick={() => setExpanded(item.id)}
               className="rounded-lg cursor-pointer"
@@ -59,9 +70,21 @@ export default function LayoutShuffle() {
               initial={{ backgroundColor: "rgba(0,0,0,0)" }}
               animate={{ backgroundColor: "rgba(0,0,0,0.6)" }}
               exit={{ backgroundColor: "rgba(0,0,0,0)" }}
-              onClick={() => setExpanded(null)}
+              role="presentation"
             >
-              <motion.div
+              <motion.button
+                aria-label="Close expanded tile"
+                autoFocus
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setExpanded(null);
+                    document.getElementById(expanded)?.focus();
+                  }
+                }}
+                onClick={() => {
+                  setExpanded(null);
+                  document.getElementById(expanded)?.focus();
+                }}
                 layoutId={expanded}
                 className="w-3/4 h-3/4 rounded-2xl"
                 style={{

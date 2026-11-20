@@ -19,7 +19,7 @@ An interactive showcase of spring physics, layout animations, and gesture-driven
 - **3D Flip Cards** -- perspective card flip with spring transitions
 - **Elastic Counter** -- spring-interpolated number animation
 - **Animated Tabs** -- sliding indicator with shared layoutId
-- **Countdown Ring** -- circular progress with spring-animated timer
+- **Countdown Ring** -- circular progress with a real elapsed-time timer
 - **Particle Burst** -- click-triggered particle explosions
 - **Accordion** -- collapsible sections with height animation
 - **Text Scramble** -- character-by-character text resolve effect
@@ -51,3 +51,9 @@ npm run dev
 ## Licence
 
 MIT
+
+## Finding and operating studies
+
+Search or filter the 25 studies by category, and use a study's link to return to it directly. Previews start when approached. The gallery follows system reduced-motion preferences and provides a further movement-reduction setting. Keyboard controls cover spring pulls, swipe dismissal, bounded list movement, flip cards, tabs, accordion and dock selection. Sample notifications remain local to the page.
+
+The countdown uses monotonic elapsed time for its selected 5/10/30-second duration. `pnpm test`, `pnpm test:icons`, `pnpm lint`, `pnpm exec tsc --noEmit` and `pnpm build` are the source checks. Tests use Node 24's native TypeScript support. [Verification and specific limits](docs/quality/kinetic-verification-20261120.md).

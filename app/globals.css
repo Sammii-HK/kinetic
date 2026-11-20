@@ -3,8 +3,8 @@
 @theme inline {
   --color-background: #0a0a0a;
   --color-foreground: #ededed;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
 body {
@@ -19,3 +19,10 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+button, select, input[type="range"], input[type="search"] { min-height:44px }
+button {cursor:pointer} button:disabled{cursor:default}
+:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+.demo-stage button{min-width:44px}
+
+[data-reduce="true"] *,[data-reduce="true"] *::before,[data-reduce="true"] *::after{animation:none!important;transition:none!important}

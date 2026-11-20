@@ -6,7 +6,6 @@ import { useState, useCallback } from "react";
 const TRAIL_COUNT = 12;
 
 function TrailDot({ index, x, y }: { index: number; x: number; y: number }) {
-  const delay = index * 0.03;
   const springConfig = { stiffness: 200 - index * 10, damping: 20 + index * 2 };
   const sx = useSpring(x, springConfig);
   const sy = useSpring(y, springConfig);

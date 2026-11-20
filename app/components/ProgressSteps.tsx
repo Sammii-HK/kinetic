@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -24,7 +25,7 @@ export default function ProgressSteps() {
                 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
               >
-                {i < current ? "✓" : i + 1}
+                {i < current ? <Check size={15} aria-label="Complete"/> : i + 1}
               </motion.div>
               <motion.span
                 className="absolute -bottom-5 text-[10px] whitespace-nowrap"

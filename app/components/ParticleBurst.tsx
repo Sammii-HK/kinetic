@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 
 interface Particle {
   id: number;
@@ -18,10 +18,18 @@ let nextId = 0;
 export default function ParticleBurst() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
-  const burst = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(
+    () => () => {
+      timers.current.forEach(clearTimeout);
+      timers.current.clear();
+    },
+    [],
+  );
+  const burst = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = e.detail === 0 ? rect.width / 2 : e.clientX - rect.left;
+    const y = e.detail === 0 ? rect.height / 2 : e.clientY - rect.top;
     const count = 12 + Math.floor(Math.random() * 8);
     const baseHue = Math.random() * 360;
 
@@ -36,20 +44,25 @@ export default function ParticleBurst() {
     }));
 
     setParticles((prev) => [...prev, ...newParticles]);
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      timers.current.delete(timer);
       setParticles((prev) =>
-        prev.filter((p) => !newParticles.some((np) => np.id === p.id))
+        prev.filter((p) => !newParticles.some((np) => np.id === p.id)),
       );
     }, 800);
+    timers.current.add(timer);
   }, []);
 
   return (
-    <div
+    <button
+      aria-label="Create particle burst"
       className="w-full h-full relative overflow-hidden cursor-crosshair"
       onClick={burst}
     >
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <p className="text-xs text-white/30">Click anywhere for particles</p>
+        <p className="text-xs text-white/30">
+          Click anywhere or press Enter for particles
+        </p>
       </div>
 
       <AnimatePresence>
@@ -76,6 +89,6 @@ export default function ParticleBurst() {
           />
         ))}
       </AnimatePresence>
-    </div>
+    </button>
   );
 }

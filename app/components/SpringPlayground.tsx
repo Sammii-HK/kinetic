@@ -44,6 +44,27 @@ export default function SpringPlayground() {
 
         {/* Draggable ball */}
         <motion.div
+          role="button"
+          aria-label="Spring ball. Arrow keys pull the spring; Enter releases it."
+          tabIndex={0}
+          onKeyDown={(event) => {
+            const moves: Record<string, [number, number]> = {
+              ArrowLeft: [-20, 0],
+              ArrowRight: [20, 0],
+              ArrowUp: [0, -20],
+              ArrowDown: [0, 20],
+            };
+            if (event.key in moves) {
+              event.preventDefault();
+              const [dx, dy] = moves[event.key];
+              x.set(Math.max(-100, Math.min(100, x.get() + dx)));
+              y.set(Math.max(-70, Math.min(70, y.get() + dy)));
+            } else if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              x.set(0);
+              y.set(0);
+            }
+          }}
           drag
           dragElastic={0}
           dragMomentum={false}
@@ -64,17 +85,41 @@ export default function SpringPlayground() {
       {/* Controls */}
       <div className="grid grid-cols-3 gap-3 p-4 pt-2">
         {[
-          { label: "Stiffness", value: stiffness, set: setStiffness, min: 10, max: 1000 },
-          { label: "Damping", value: damping, set: setDamping, min: 1, max: 100 },
-          { label: "Mass", value: mass, set: setMass, min: 0.1, max: 10, step: 0.1 },
+          {
+            label: "Stiffness",
+            value: stiffness,
+            set: setStiffness,
+            min: 10,
+            max: 1000,
+          },
+          {
+            label: "Damping",
+            value: damping,
+            set: setDamping,
+            min: 1,
+            max: 100,
+          },
+          {
+            label: "Mass",
+            value: mass,
+            set: setMass,
+            min: 0.1,
+            max: 10,
+            step: 0.1,
+          },
         ].map(({ label, value, set, min, max, step }) => (
           <div key={label} className="flex flex-col gap-1">
             <div className="flex justify-between text-xs text-white/40">
               <span>{label}</span>
-              <span className="font-mono">{typeof value === "number" && value % 1 !== 0 ? value.toFixed(1) : value}</span>
+              <span className="font-mono">
+                {typeof value === "number" && value % 1 !== 0
+                  ? value.toFixed(1)
+                  : value}
+              </span>
             </div>
             <input
               type="range"
+              aria-label={label}
               min={min}
               max={max}
               step={step || 1}

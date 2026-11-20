@@ -9,12 +9,22 @@ const CARDS = [
   { front: "Try me", back: "Smooth!", colour: "#ec4899" },
 ];
 
-function Flip({ front, back, colour }: { front: string; back: string; colour: string }) {
+function Flip({
+  front,
+  back,
+  colour,
+}: {
+  front: string;
+  back: string;
+  colour: string;
+}) {
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div
-      className="w-28 h-36 cursor-pointer"
+    <button
+      aria-label={`Flip ${front} card`}
+      aria-pressed={flipped}
+      className="w-20 sm:w-28 h-32 sm:h-36 cursor-pointer"
       style={{ perspective: 600 }}
       onClick={() => setFlipped((f) => !f)}
     >
@@ -26,12 +36,14 @@ function Flip({ front, back, colour }: { front: string; back: string; colour: st
       >
         <div
           className="absolute inset-0 rounded-xl flex items-center justify-center border border-white/10"
+          aria-hidden={flipped}
           style={{ backfaceVisibility: "hidden", backgroundColor: colour }}
         >
           <span className="text-white font-medium text-sm">{front}</span>
         </div>
         <div
           className="absolute inset-0 rounded-xl flex items-center justify-center border border-white/10"
+          aria-hidden={!flipped}
           style={{
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
@@ -42,7 +54,7 @@ function Flip({ front, back, colour }: { front: string; back: string; colour: st
           <span className="text-white font-medium text-sm">{back}</span>
         </div>
       </motion.div>
-    </div>
+    </button>
   );
 }
 
@@ -50,7 +62,7 @@ export default function FlipCard() {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-4">
       <p className="text-xs text-white/30">Click to flip</p>
-      <div className="flex gap-3">
+      <div className="flex gap-2 flex-wrap justify-center">
         {CARDS.map((card) => (
           <Flip key={card.front} {...card} />
         ))}

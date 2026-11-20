@@ -1,20 +1,29 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
+const CHARS =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
 const WORDS = ["Kinetic", "Motion", "Spring", "Physics", "Gesture", "Animate"];
 
 function useScramble(target: string, speed = 30) {
   const [display, setDisplay] = useState(target);
   const [scrambling, setScrambling] = useState(false);
 
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(
+    () => () => {
+      if (timer.current) clearInterval(timer.current);
+    },
+    [],
+  );
   const scramble = useCallback(() => {
+    if (timer.current) clearInterval(timer.current);
     setScrambling(true);
     let frame = 0;
     const totalFrames = target.length * 3;
 
-    const interval = setInterval(() => {
+    const interval = (timer.current = setInterval(() => {
       frame++;
       const resolved = Math.floor((frame / totalFrames) * target.length);
 
@@ -26,7 +35,7 @@ function useScramble(target: string, speed = 30) {
             if (i < resolved) return target[i];
             return CHARS[Math.floor(Math.random() * CHARS.length)];
           })
-          .join("")
+          .join(""),
       );
 
       if (frame >= totalFrames) {
@@ -34,7 +43,7 @@ function useScramble(target: string, speed = 30) {
         setDisplay(target);
         setScrambling(false);
       }
-    }, speed);
+    }, speed));
 
     return () => clearInterval(interval);
   }, [target, speed]);
@@ -47,7 +56,7 @@ export default function TextScramble() {
   const { display, scramble, scrambling } = useScramble(WORDS[wordIndex]);
 
   useEffect(() => {
-    scramble();
+    return scramble();
   }, [wordIndex, scramble]);
 
   return (

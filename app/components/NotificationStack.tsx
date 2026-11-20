@@ -1,7 +1,8 @@
 "use client";
 
+import { X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 
 interface Toast {
   id: number;
@@ -23,6 +24,14 @@ let nextId = 0;
 export default function NotificationStack() {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(
+    () => () => {
+      timers.current.forEach(clearTimeout);
+      timers.current.clear();
+    },
+    [],
+  );
   const add = useCallback(() => {
     const toast: Toast = {
       id: nextId++,
@@ -30,9 +39,11 @@ export default function NotificationStack() {
       hue: Math.floor(Math.random() * 360),
     };
     setToasts((prev) => [toast, ...prev].slice(0, 5));
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      timers.current.delete(timer);
       setToasts((prev) => prev.filter((t) => t.id !== toast.id));
     }, 3000);
+    timers.current.add(timer);
   }, []);
 
   const dismiss = (id: number) => {
@@ -45,13 +56,14 @@ export default function NotificationStack() {
         onClick={add}
         className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70 shrink-0"
       >
-        Send notification
+        Add sample notification
       </button>
 
       <div className="flex-1 w-full max-w-[260px] relative flex flex-col gap-2 overflow-hidden">
         <AnimatePresence initial={false}>
-          {toasts.map((toast, i) => (
-            <motion.div
+          {toasts.map((toast) => (
+            <motion.button
+              aria-label={`Dismiss sample: ${toast.message}`}
               key={toast.id}
               layout
               initial={{ opacity: 0, y: -40, scale: 0.9 }}
@@ -65,9 +77,11 @@ export default function NotificationStack() {
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: `hsl(${toast.hue}, 70%, 60%)` }}
               />
-              <span className="text-sm text-white/70 flex-1">{toast.message}</span>
-              <span className="text-white/20 text-xs">x</span>
-            </motion.div>
+              <span className="text-sm text-white/70 flex-1">
+                {toast.message}
+              </span>
+              <X size={14} aria-hidden />
+            </motion.button>
           ))}
         </AnimatePresence>
 

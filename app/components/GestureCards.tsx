@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useMotionValue, useTransform, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
 import { useState } from "react";
 
 const CARDS = [
@@ -22,7 +27,11 @@ function Card({
 }) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], [-25, 25]);
-  const opacity = useTransform(x, [-200, -100, 0, 100, 200], [0.5, 1, 1, 1, 0.5]);
+  const opacity = useTransform(
+    x,
+    [-200, -100, 0, 100, 200],
+    [0.5, 1, 1, 1, 0.5],
+  );
 
   return (
     <motion.div
@@ -40,7 +49,7 @@ function Card({
       initial={{ scale: 0.95, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
-      className="absolute w-56 h-72 rounded-2xl cursor-grab active:cursor-grabbing flex items-center justify-center shadow-2xl"
+      className="absolute w-48 h-60 rounded-2xl cursor-grab active:cursor-grabbing flex items-center justify-center shadow-2xl"
       whileTap={{ scale: 1.02 }}
     >
       <div
@@ -65,7 +74,7 @@ export default function GestureCards() {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-      <div className="relative w-56 h-72 flex items-center justify-center">
+      <div className="relative w-48 h-60 flex items-center justify-center">
         <AnimatePresence>
           {cards.map((card, i) => (
             <Card
@@ -92,14 +101,27 @@ export default function GestureCards() {
         )}
       </div>
 
-      {cards.length < CARDS.length && (
-        <button
-          onClick={reset}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70"
-        >
-          Reset
-        </button>
-      )}
+      <p className="sr-only" role="status">
+        {cards.length} cards remaining
+      </p>
+      <div className="flex flex-wrap gap-2 justify-center">
+        {!!cards.length && (
+          <button
+            onClick={() => dismiss(cards[0].id)}
+            className="text-xs px-3 py-1.5 rounded-full bg-white/10"
+          >
+            Dismiss top card
+          </button>
+        )}
+        {cards.length < CARDS.length && (
+          <button
+            onClick={reset}
+            className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70"
+          >
+            Reset
+          </button>
+        )}
+      </div>
     </div>
   );
 }
