@@ -18,14 +18,30 @@ The 25 actual studies now have search, category controls, empty-state recovery a
 
 ## Source and automated evidence
 
-Baseline, re-scanned directly from committed source: five blocking icon findings and eight icon-data review candidates. Final guard: zero blocking findings and zero review candidates. Guard and its eight regression tests are included in normal lint/check scripts without exemptions.
+Baseline, re-scanned directly from committed source: five blocking icon findings and eight icon-data review candidates. Final guard: zero blocking findings and zero review candidates. Guard and its ten regression tests are included in normal lint/check scripts without exemptions.
 
-Three meaningful regressions cover selected countdown duration, boundary/throttling behaviour and immutable bounded keyboard reorder. TypeScript, ESLint and the static production build pass. Dependency audit reports zero vulnerabilities with Next/ESLint config 16.4.6 and the existing Framer Motion major.
+Thirteen tests pass: ten shared icon-guard regressions plus three meaningful control regressions covering selected countdown duration, boundary/throttling behaviour and immutable bounded keyboard reorder. TypeScript, ESLint and the static production build pass. Dependency audit reports zero vulnerabilities with Next/ESLint config 16.4.6 and the existing Framer Motion major.
 
-## Browser evidence
+## Actual browser evidence
 
-Pending exclusive browser handoff from the parent. No actual interaction, timing, focus or responsive screenshot claim is made yet.
+Production preview on `127.0.0.1:4822`, confirmed title Kinetic before proof. Only an independent agent tab was used. Other reserved preview ports and portfolio tab were left untouched.
+
+- Desktop viewport 1144px and phone viewport 390px have no horizontal page overflow. Search for countdown, dock, reorder, 3D flip and animated tabs each found the intended study. Offscreen examples remained labelled as deferred rather than rendered as empty demos.
+- A real five-second countdown showed Running3 with Start disabled at 2.105 seconds, then Stopped0 with Start enabled at 5.260 seconds. This verifies rendered timing as well as the pure elapsed-time regression.
+- Enter flipped the first phone card to its back face and exposed pressed=true. The front disappeared from the accessibility tree. ArrowRight moved tab selection and focus from Spring to Tween.
+- Enter on the move-up control moved Spring physics ahead of Drag to reorder. The first check exposed lost focus when its up control became disabled. The final build preserves focus on the moved row, confirmed as Reorder Spring physics.
+- Keyboard selection of Settings in the phone dock exposed right-edge clipping after magnification. The final build centres focused controls in a correctly sized scroll region with room at its end. Final Settings right edge 325.5px stays inside the stage right edge 345px, with page width 390px.
+- Viewport reset and confirmed 1144px, then browser handed back to the portfolio agent. Other tabs were not claimed or modified.
+
+Actual local, unreleased screenshots in `.codex-artifacts`, excluded from code commits:
+
+- `kinetic-desktop-gallery.jpg`: actual 1144px gallery with spring and layout studies.
+- `kinetic-phone-gallery.jpg`: actual 390px discovery controls and gallery.
+- `kinetic-phone-dock.jpg`: final 390px dock after selecting Settings by keyboard.
+- `kinetic-phone-reorder.jpg`: final 390px reordered list with focus retained on the moved row.
+
+These are local tool states, not deployed screenshots.
 
 ## Limits
 
-The automated countdown tests validate the shared elapsed-time logic; browser scheduling and rendered timing still need real checks. Filter changes reset a removed demo's local state. First-view deferral retains a demo once visited, so it is not a complete long-session animation budget. Pointer-specific visual effects retain their pointer affordances; this is not a complete assistive-technology audit of all 25 studies. No release or all-projects-complete claim is made.
+The countdown was sampled for a five-second run; longer background-tab behaviour and every duration/interaction combination were not exhaustively timed. Filter changes reset a removed demo's local state. First-view deferral retains a demo once visited, so it is not a complete long-session animation budget. Pointer-specific visual effects retain their pointer affordances; this is not a complete assistive-technology audit of all 25 studies. No release or all-projects-complete claim is made.

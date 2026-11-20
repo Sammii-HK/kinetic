@@ -31,6 +31,9 @@ export default function DragReorder() {
           <Reorder.Item
             key={item.id}
             value={item}
+            id={`reorder-${item.id}`}
+            tabIndex={-1}
+            aria-label={`Reorder ${item.label}`}
             className="flex items-center gap-2 px-2 py-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06] cursor-grab active:cursor-grabbing select-none"
             whileDrag={{
               scale: 1.03,
@@ -48,9 +51,10 @@ export default function DragReorder() {
                 aria-label={`Move ${item.label} up`}
                 disabled={index === 0}
                 onPointerDown={(e) => e.stopPropagation()}
-                onClick={() =>
-                  setItems((previous) => moveItem(previous, index, -1))
-                }
+                onClick={() => {
+                  setItems((previous) => moveItem(previous, index, -1));
+                  requestAnimationFrame(()=>document.getElementById(`reorder-${item.id}`)?.focus());
+                }}
               >
                 <ArrowUp size={14} aria-hidden />
               </button>
@@ -58,9 +62,10 @@ export default function DragReorder() {
                 aria-label={`Move ${item.label} down`}
                 disabled={index === items.length - 1}
                 onPointerDown={(e) => e.stopPropagation()}
-                onClick={() =>
-                  setItems((previous) => moveItem(previous, index, 1))
-                }
+                onClick={() => {
+                  setItems((previous) => moveItem(previous, index, 1));
+                  requestAnimationFrame(()=>document.getElementById(`reorder-${item.id}`)?.focus());
+                }}
               >
                 <ArrowDown size={14} aria-hidden />
               </button>

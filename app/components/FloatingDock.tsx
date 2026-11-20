@@ -72,12 +72,13 @@ function DockIcon({
       aria-label={icon.label}
       aria-pressed={selected}
       onClick={onSelect}
-      onFocus={(e) =>
+      onFocus={(e) => {
+        e.currentTarget.scrollIntoView({block:"nearest",inline:"center"});
         mouseX.set(
           e.currentTarget.getBoundingClientRect().left +
             e.currentTarget.getBoundingClientRect().width / 2,
-        )
-      }
+        );
+      }}
       onBlur={() => mouseX.set(Infinity)}
       whileTap={{ scale: 0.9 }}
     >
@@ -132,8 +133,8 @@ export default function FloatingDock() {
           ref={dockRef}
           onMouseMove={(e) => mouseX.set(e.clientX)}
           onMouseLeave={() => mouseX.set(Infinity)}
-          className="flex items-end gap-2 px-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm"
-          style={{ height: BASE_SIZE + 16, paddingBottom: 8 }}
+          className="flex w-max items-end gap-2 px-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm"
+          style={{ height: BASE_SIZE + 16, paddingBottom: 8, paddingRight:32 }}
         >
           {ICONS.map((icon, i) => (
             <DockIcon
