@@ -52,8 +52,10 @@ npm run dev
 
 MIT
 
-## Finding and operating studies
+## Finding studies
 
-Search or filter the 25 studies by category, and use a study's link to return to it directly. Previews start when approached. The gallery follows system reduced-motion preferences and provides a further movement-reduction setting. Keyboard controls cover spring pulls, swipe dismissal, bounded list movement, flip cards, tabs, accordion and dock selection. Sample notifications remain local to the page.
+Search the 25 studies or filter them by category, and use the link icon on any study to share it directly. Previews start as you scroll to them. The gallery follows your system's reduced-motion setting and has its own "Reduce movement" toggle. Most studies can also be operated from the keyboard.
 
-The countdown uses monotonic elapsed time for its selected 5/10/30-second duration. `pnpm test`, `pnpm test:icons`, `pnpm lint`, `pnpm exec tsc --noEmit` and `pnpm build` are the source checks. Tests use Node 24's native TypeScript support. [Verification and specific limits](docs/quality/kinetic-verification-20261120.md).
+## Checks
+
+`pnpm test`, `pnpm lint` (ESLint plus the Lucide icon guard), `pnpm typecheck` and `pnpm build`. Tests use Node's built-in TypeScript support (Node 23.6 or later).
