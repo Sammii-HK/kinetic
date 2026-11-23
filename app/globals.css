@@ -1,15 +1,120 @@
 @import "tailwindcss";
 
+/* Light-scheme variant for the few gradients and accents that need a deeper
+   shade on a pale page. Everything else reads the tokens below. */
+@custom-variant light {
+  @media (prefers-color-scheme: light) {
+    @slot;
+  }
+}
+
+/* Dark is the original scheme: every value here reproduces the colour the
+   page used before the light scheme existed. */
+:root {
+  color-scheme: light dark;
+  --page-bg: #0a0a0a;
+  --body-fg: #ededed;
+  --canvas: var(--color-zinc-950);
+  --ink: #fff;
+  --fg-90: rgb(255 255 255 / 0.9);
+  --fg-80: rgb(255 255 255 / 0.8);
+  --fg-70: rgb(255 255 255 / 0.7);
+  --fg-65: rgb(255 255 255 / 0.65);
+  --fg-60: rgb(255 255 255 / 0.6);
+  --fg-55: rgb(255 255 255 / 0.55);
+  --fg-50: rgb(255 255 255 / 0.5);
+  --fg-40: rgb(255 255 255 / 0.4);
+  --fg-35: rgb(255 255 255 / 0.35);
+  --fg-30: rgb(255 255 255 / 0.3);
+  --fg-20: rgb(255 255 255 / 0.2);
+  --panel: rgb(255 255 255 / 0.025);
+  --card: rgb(255 255 255 / 0.02);
+  --stage: rgb(255 255 255 / 0.02);
+  --well: var(--color-zinc-950);
+  --raised: var(--color-zinc-800);
+  --control-line: rgb(255 255 255 / 0.1);
+  --accent: var(--color-indigo-300);
+  --on-accent: var(--color-zinc-950);
+  --focus: #a5b4fc;
+  --track: rgb(255 255 255 / 0.05);
+  --spring-line: rgb(255 255 255 / 0.2);
+  --dot-idle: rgb(255 255 255 / 0.1);
+  --tone-60: 60%;
+  --tone-65: 65%;
+}
+
+/* Light: the same workshop in daylight. A cool zinc page, white cards,
+   a faintly sunken stage for each study, ink text stepped so even the
+   quietest hint clears 4.5:1, and the indigo accent deepened to match. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --page-bg: #f4f4f5;
+    --body-fg: #18181b;
+    --canvas: #f4f4f5;
+    --ink: #18181b;
+    --fg-90: #27272a;
+    --fg-80: #27272a;
+    --fg-70: #3f3f46;
+    --fg-65: #3f3f46;
+    --fg-60: #3f3f46;
+    --fg-55: #52525b;
+    --fg-50: #52525b;
+    --fg-40: #5b5b63;
+    --fg-35: #5b5b63;
+    --fg-30: #67676f;
+    --fg-20: #67676f;
+    --panel: #ffffff;
+    --card: #ffffff;
+    --stage: #f7f7f8;
+    --well: #ffffff;
+    --raised: #ffffff;
+    --control-line: #8b8b94;
+    --accent: #4f46e5;
+    --on-accent: #ffffff;
+    --focus: #4f46e5;
+    --track: rgb(24 24 27 / 0.08);
+    --spring-line: rgb(24 24 27 / 0.3);
+    --dot-idle: rgb(24 24 27 / 0.18);
+    --tone-60: 48%;
+    --tone-65: 52%;
+  }
+
+  input::placeholder {
+    color: var(--fg-40);
+  }
+}
+
 @theme inline {
-  --color-background: #0a0a0a;
-  --color-foreground: #ededed;
+  --color-background: var(--page-bg);
+  --color-foreground: var(--body-fg);
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-fg-90: var(--fg-90);
+  --color-fg-80: var(--fg-80);
+  --color-fg-70: var(--fg-70);
+  --color-fg-65: var(--fg-65);
+  --color-fg-60: var(--fg-60);
+  --color-fg-55: var(--fg-55);
+  --color-fg-50: var(--fg-50);
+  --color-fg-40: var(--fg-40);
+  --color-fg-35: var(--fg-35);
+  --color-fg-30: var(--fg-30);
+  --color-fg-20: var(--fg-20);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-stage: var(--stage);
+  --color-well: var(--well);
+  --color-raised: var(--raised);
+  --color-control-line: var(--control-line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
 }
 
 body {
-  background: #0a0a0a;
-  color: #ededed;
+  background: var(--page-bg);
+  color: var(--body-fg);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
@@ -22,7 +127,7 @@ body {
 
 button, select, input[type="range"], input[type="search"] { min-height:44px }
 button {cursor:pointer} button:disabled{cursor:default}
-:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .demo-stage button{min-width:44px}
 
 [data-reduce="true"] *,[data-reduce="true"] *::before,[data-reduce="true"] *::after{animation:none!important;transition:none!important}

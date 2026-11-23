@@ -67,7 +67,7 @@ function DockIcon({
   return (
     <motion.button
       style={{ width: size, height: size, y }}
-      className="rounded-xl flex items-center justify-center cursor-pointer border border-white/10 shrink-0"
+      className="rounded-xl flex items-center justify-center cursor-pointer border border-ink/10 shrink-0"
       title={icon.label}
       aria-label={icon.label}
       aria-pressed={selected}
@@ -119,7 +119,7 @@ export default function FloatingDock() {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-end pb-6 gap-3">
-      <p className="text-xs text-white/20 mb-auto mt-8">
+      <p className="text-xs text-fg-20 mb-auto mt-8">
         Hover, focus or select a dock item
       </p>
 
@@ -133,7 +133,7 @@ export default function FloatingDock() {
           ref={dockRef}
           onMouseMove={(e) => mouseX.set(e.clientX)}
           onMouseLeave={() => mouseX.set(Infinity)}
-          className="flex w-max items-end gap-2 px-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm"
+          className="flex w-max items-end gap-2 px-3 rounded-2xl bg-ink/[0.04] border border-ink/[0.08] backdrop-blur-sm"
           style={{ height: BASE_SIZE + 16, paddingBottom: 8, paddingRight:32 }}
         >
           {ICONS.map((icon, i) => (
@@ -151,7 +151,7 @@ export default function FloatingDock() {
           ))}
         </motion.div>
       </div>
-      <p role="status" className="text-xs text-white/50">
+      <p role="status" className="text-xs text-fg-50">
         Selected: {selected}
       </p>
     </div>

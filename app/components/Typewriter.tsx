@@ -50,7 +50,7 @@ export default function Typewriter() {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-6">
-      <div className="text-lg font-mono text-white/80 min-h-[56px] max-w-[280px] text-center">
+      <div className="text-lg font-mono text-fg-80 min-h-[56px] max-w-[280px] text-center">
         {phrase.slice(0, charIndex)}
         <motion.span
           animate={{ opacity: [1, 0] }}
@@ -59,14 +59,14 @@ export default function Typewriter() {
             duration: 0.6,
             repeatType: "reverse",
           }}
-          className="inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle"
+          className="inline-block w-[2px] h-5 bg-blue-400 light:bg-blue-600 ml-0.5 align-middle"
         />
       </div>
 
       <button
         aria-pressed={paused}
         onClick={() => setPaused((value) => !value)}
-        className="text-xs text-white/60 px-3 rounded-full bg-white/5"
+        className="text-xs text-fg-60 px-3 rounded-full bg-ink/5"
       >
         {paused ? "Resume typing" : "Pause typing"}
       </button>
@@ -79,7 +79,7 @@ export default function Typewriter() {
               backgroundColor:
                 i === phraseIndex
                   ? "rgba(59,130,246,0.8)"
-                  : "rgba(255,255,255,0.1)",
+                  : "var(--dot-idle)",
             }}
           />
         ))}

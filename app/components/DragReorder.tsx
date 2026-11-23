@@ -4,6 +4,7 @@ import { ArrowUp, ArrowDown, GripVertical } from "lucide-react";
 import { moveItem } from "../lib/countdown";
 import { Reorder } from "framer-motion";
 import { useState } from "react";
+import { useLightScheme } from "../lib/scheme";
 
 const INITIAL = [
   { id: "1", label: "Drag to reorder", hue: 220 },
@@ -15,10 +16,11 @@ const INITIAL = [
 
 export default function DragReorder() {
   const [items, setItems] = useState(INITIAL);
+  const light = useLightScheme();
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center p-4 gap-3">
-      <p className="text-xs text-white/30">
+      <p className="text-xs text-fg-30">
         Drag items or use the move buttons
       </p>
       <Reorder.Group
@@ -34,18 +36,22 @@ export default function DragReorder() {
             id={`reorder-${item.id}`}
             tabIndex={-1}
             aria-label={`Reorder ${item.label}`}
-            className="flex items-center gap-2 px-2 py-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06] cursor-grab active:cursor-grabbing select-none"
+            className="flex items-center gap-2 px-2 py-2.5 rounded-lg bg-ink/[0.04] border border-ink/[0.06] cursor-grab active:cursor-grabbing select-none"
             whileDrag={{
               scale: 1.03,
-              boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
-              backgroundColor: "rgba(255,255,255,0.06)",
+              boxShadow: light
+                ? "0 8px 30px rgba(24,24,27,0.15)"
+                : "0 8px 30px rgba(0,0,0,0.3)",
+              backgroundColor: light
+                ? "rgba(24,24,27,0.06)"
+                : "rgba(255,255,255,0.06)",
             }}
           >
             <div
               className="w-1.5 h-8 rounded-full shrink-0"
-              style={{ backgroundColor: `hsl(${item.hue}, 70%, 60%)` }}
+              style={{ backgroundColor: `hsl(${item.hue}, 70%, var(--tone-60))` }}
             />
-            <span className="text-xs text-white/70 min-w-0">{item.label}</span>
+            <span className="text-xs text-fg-70 min-w-0">{item.label}</span>
             <div className="ml-auto flex shrink-0">
               <button
                 aria-label={`Move ${item.label} up`}

@@ -44,7 +44,7 @@ export default function AnimatedTabs() {
       <div
         role="tablist"
         aria-label="Animation types"
-        className="flex gap-1 bg-white/[0.03] rounded-lg p-1 relative"
+        className="flex gap-1 bg-ink/[0.03] rounded-lg p-1 relative"
       >
         {TABS.map((tab) => (
           <button
@@ -68,16 +68,14 @@ export default function AnimatedTabs() {
               document.getElementById(`${prefix}-${TABS[next].id}`)?.focus();
             }}
             onClick={() => setActive(tab.id)}
-            className="relative flex-1 py-2 text-xs font-medium z-10 transition-colors"
-            style={{
-              color: active === tab.id ? "#fff" : "rgba(255,255,255,0.4)",
-            }}
+            className={`relative flex-1 py-2 text-xs font-medium z-10 transition-colors ${
+              active === tab.id ? "text-ink" : "text-fg-40"
+            }`}
           >
             {active === tab.id && (
               <motion.div
                 layoutId="tab-indicator"
-                className="absolute inset-0 rounded-md"
-                style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+                className="absolute inset-0 rounded-md bg-ink/10"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               />
             )}
@@ -94,13 +92,13 @@ export default function AnimatedTabs() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="flex-1 rounded-lg bg-white/[0.03] border border-white/[0.06] p-4 flex flex-col gap-3"
+        className="flex-1 rounded-lg bg-ink/[0.03] border border-ink/[0.06] p-4 flex flex-col gap-3"
       >
         <div
           className="w-3 h-3 rounded-full"
           style={{ backgroundColor: current.colour }}
         />
-        <p className="text-sm text-white/60 leading-relaxed">
+        <p className="text-sm text-fg-60 leading-relaxed">
           {current.content}
         </p>
       </motion.div>

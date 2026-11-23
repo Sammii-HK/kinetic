@@ -21,7 +21,7 @@ function MarqueeRow({ reverse, speed }: { reverse?: boolean; speed: number }) {
         {items.map((item, i) => (
           <div
             key={i}
-            className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-xs text-white/50 whitespace-nowrap shrink-0"
+            className="px-3 py-1.5 rounded-full bg-ink/[0.04] border border-ink/[0.06] text-xs text-fg-50 whitespace-nowrap shrink-0"
           >
             {item}
           </div>
@@ -35,7 +35,7 @@ function MarqueeRow({ reverse, speed }: { reverse?: boolean; speed: number }) {
         {items.map((item, i) => (
           <div
             key={i}
-            className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-xs text-white/50 whitespace-nowrap shrink-0"
+            className="px-3 py-1.5 rounded-full bg-ink/[0.04] border border-ink/[0.06] text-xs text-fg-50 whitespace-nowrap shrink-0"
           >
             {item}
           </div>
@@ -65,8 +65,8 @@ export default function InfiniteMarquee() {
             onClick={() => setSpeed(s.value)}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               speed === s.value
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {s.label}

@@ -29,11 +29,11 @@ export default function ScrollParallax() {
           className="absolute inset-x-0 top-0 h-full"
           style={{ y: bgY }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/40 via-purple-950/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/40 via-purple-950/30 to-transparent light:from-indigo-200/60 light:via-purple-200/40" />
           {[...Array(20)].map((_, i) => (
             <div
               key={i}
-              className="absolute rounded-full bg-white/10"
+              className="absolute rounded-full bg-ink/10"
               style={{
                 width: 2 + (i % 3) * 2,
                 height: 2 + (i % 3) * 2,
@@ -76,16 +76,16 @@ export default function ScrollParallax() {
           className="absolute inset-x-0 top-[15%] flex flex-col items-center gap-4 px-6"
           style={{ y: fgY, opacity: textOpacity, scale: textScale }}
         >
-          <h3 className="text-2xl font-bold text-white/90 text-center">
+          <h3 className="text-2xl font-bold text-fg-90 text-center">
             Scroll down
           </h3>
-          <p className="text-sm text-white/40 text-center max-w-[200px]">
+          <p className="text-sm text-fg-40 text-center max-w-[200px]">
             Each layer moves at a different speed
           </p>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 1.5 }}
-            className="text-white/30 text-xl"
+            className="text-fg-30 text-xl"
           >
             <ArrowDown size={16} aria-hidden/>
           </motion.div>
@@ -99,7 +99,7 @@ export default function ScrollParallax() {
           {["Parallax", "Scroll-linked", "Multi-layer"].map((text) => (
             <div
               key={text}
-              className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-white/60"
+              className="px-4 py-2 rounded-lg bg-ink/5 border border-ink/10 text-sm text-fg-60"
             >
               {text}
             </div>

@@ -25,26 +25,26 @@ export default function Gallery({ items }: { items: Item[] }) {
   );
   return (
     <MotionConfig reducedMotion={reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-zinc-950 text-white" data-reduce={reduce}>
+      <div className="min-h-screen bg-canvas text-ink" data-reduce={reduce}>
         <a
           href="#studies"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 z-50 bg-zinc-800 p-3 rounded-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 z-50 bg-raised p-3 rounded-lg"
         >
           Skip to motion studies
         </a>
         <header className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-8">
-          <div className="flex items-center gap-2 text-indigo-300 text-xs uppercase tracking-[.2em]">
+          <div className="flex items-center gap-2 text-accent text-xs uppercase tracking-[.2em]">
             <Activity size={16} aria-hidden />
             The motion workshop
           </div>
           <h1 className="mt-5 text-5xl sm:text-6xl font-semibold tracking-tight">
-            Kinetic<span className="text-indigo-300">.</span>
+            Kinetic<span className="text-accent">.</span>
           </h1>
-          <p className="mt-4 text-white/55 text-base max-w-xl leading-relaxed">
+          <p className="mt-4 text-fg-55 text-base max-w-xl leading-relaxed">
             Small studies in movement, with room to play. Pull a spring,
             rearrange a layout, or find the timing that feels right.
           </p>
-          <div className="flex flex-wrap gap-5 mt-6 text-xs text-white/40">
+          <div className="flex flex-wrap gap-5 mt-6 text-xs text-fg-40">
             <span>{items.length} interactive studies</span>
             <span>Pointer and keyboard controls</span>
             <span>Framer Motion</span>
@@ -54,10 +54,10 @@ export default function Gallery({ items }: { items: Item[] }) {
           aria-label="Find motion studies"
           className="max-w-6xl mx-auto px-5 sm:px-8 pb-8"
         >
-          <div className="border border-white/10 bg-white/[.025] rounded-2xl p-4 space-y-4">
+          <div className="border border-ink/10 bg-panel rounded-2xl p-4 space-y-4">
             <div className="flex flex-wrap items-center gap-4">
-              <label className="flex items-center flex-1 min-w-[180px] gap-3 border border-white/10 rounded-xl px-3">
-                <Search size={17} className="text-white/40" aria-hidden />
+              <label className="flex items-center flex-1 min-w-[180px] gap-3 border border-control-line rounded-xl px-3">
+                <Search size={17} className="text-fg-40" aria-hidden />
                 <span className="sr-only">Search studies</span>
                 <input
                   type="search"
@@ -70,7 +70,7 @@ export default function Gallery({ items }: { items: Item[] }) {
               <button
                 aria-pressed={reduce}
                 onClick={() => setReduce((value) => !value)}
-                className="flex items-center gap-2 rounded-xl px-3 border border-white/10 text-xs text-white/65"
+                className="flex items-center gap-2 rounded-xl px-3 border border-control-line text-xs text-fg-65"
               >
                 <SlidersHorizontal size={15} aria-hidden />
                 {reduce ? "Movement reduced" : "Reduce movement"}
@@ -86,13 +86,13 @@ export default function Gallery({ items }: { items: Item[] }) {
                   key={value}
                   aria-pressed={category === value}
                   onClick={() => setCategory(value)}
-                  className={`px-4 rounded-full text-xs ${category === value ? "bg-indigo-300 text-zinc-950" : "bg-white/5 text-white/50 hover:bg-white/10"}`}
+                  className={`px-4 rounded-full text-xs ${category === value ? "bg-accent text-on-accent" : "bg-ink/5 text-fg-50 hover:bg-ink/10"}`}
                 >
                   {value}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-white/35">
+            <p className="text-xs text-fg-35">
               Follows your system’s reduced-motion setting. Movement controls
               keep the examples available.
             </p>
@@ -102,7 +102,7 @@ export default function Gallery({ items }: { items: Item[] }) {
           id="studies"
           className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 scroll-mt-6"
         >
-          <p role="status" className="text-xs text-white/40 mb-5">
+          <p role="status" className="text-xs text-fg-40 mb-5">
             {shown.length} {shown.length === 1 ? "study" : "studies"} shown
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -118,21 +118,21 @@ export default function Gallery({ items }: { items: Item[] }) {
             ))}
           </div>
           {!shown.length && (
-            <div className="rounded-2xl border border-white/10 p-8 text-white/55">
+            <div className="rounded-2xl border border-ink/10 p-8 text-fg-55">
               <p>No studies match that search.</p>
               <button
                 onClick={() => {
                   setQuery("");
                   setCategory("All");
                 }}
-                className="mt-4 text-sm text-indigo-300"
+                className="mt-4 text-sm text-accent"
               >
                 Show all studies
               </button>
             </div>
           )}
         </main>
-        <footer className="max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t border-white/10 text-white/35 text-xs">
+        <footer className="max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t border-ink/10 text-fg-35 text-xs">
           Kinetic. Motion studies you can try, tune and revisit.
         </footer>
       </div>

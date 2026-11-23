@@ -33,14 +33,14 @@ export default function SpringPlayground() {
             y1="50%"
             x2={useTransform(lineX, (v) => `calc(50% + ${v}px)`)}
             y2={useTransform(lineY, (v) => `calc(50% + ${v}px)`)}
-            stroke="rgba(255,255,255,0.2)"
+            style={{ stroke: "var(--spring-line)" }}
             strokeWidth="2"
             strokeDasharray="6 4"
           />
         </svg>
 
         {/* Anchor dot */}
-        <div className="absolute w-3 h-3 rounded-full bg-white/30" />
+        <div className="absolute w-3 h-3 rounded-full bg-ink/30" />
 
         {/* Draggable ball */}
         <motion.div
@@ -109,7 +109,7 @@ export default function SpringPlayground() {
           },
         ].map(({ label, value, set, min, max, step }) => (
           <div key={label} className="flex flex-col gap-1">
-            <div className="flex justify-between text-xs text-white/40">
+            <div className="flex justify-between text-xs text-fg-40">
               <span>{label}</span>
               <span className="font-mono">
                 {typeof value === "number" && value % 1 !== 0

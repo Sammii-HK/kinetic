@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useLightScheme } from "../lib/scheme";
 
 const COLOURS = [
   "#ef4444",
@@ -32,13 +33,14 @@ export default function LayoutShuffle() {
     COLOURS.map((colour, i) => ({ id: `tile-${i}`, colour })),
   );
   const [expanded, setExpanded] = useState<string | null>(null);
+  const scrim = useLightScheme() ? "rgba(244,244,245,0.75)" : "rgba(0,0,0,0.6)";
 
   return (
     <div className="w-full h-full flex flex-col p-4 gap-3">
       <div className="flex justify-end">
         <button
           onClick={() => setItems(shuffle(items))}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70"
+          className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70"
         >
           Shuffle
         </button>
@@ -68,7 +70,7 @@ export default function LayoutShuffle() {
             <motion.div
               className="absolute inset-0 flex items-center justify-center z-10"
               initial={{ backgroundColor: "rgba(0,0,0,0)" }}
-              animate={{ backgroundColor: "rgba(0,0,0,0.6)" }}
+              animate={{ backgroundColor: scrim }}
               exit={{ backgroundColor: "rgba(0,0,0,0)" }}
               role="presentation"
             >

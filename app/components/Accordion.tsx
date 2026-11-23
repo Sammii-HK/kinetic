@@ -39,13 +39,13 @@ export default function Accordion() {
             aria-controls={`accordion-panel-${i}`}
             id={`accordion-trigger-${i}`}
             onClick={() => setOpen(open === i ? null : i)}
-            className="w-full flex items-center justify-between px-3 py-2.5 bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-left"
+            className="w-full flex items-center justify-between px-3 py-2.5 bg-ink/[0.04] hover:bg-ink/[0.06] transition-colors text-left"
           >
-            <span className="text-sm text-white/70">{section.title}</span>
+            <span className="text-sm text-fg-70">{section.title}</span>
             <motion.span
               animate={{ rotate: open === i ? 180 : 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="text-white/30 text-xs"
+              className="text-fg-30 text-xs"
             >
               <ChevronDown size={15} aria-hidden />
             </motion.span>
@@ -63,7 +63,7 @@ export default function Accordion() {
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 className="overflow-hidden"
               >
-                <p className="px-3 py-3 text-xs text-white/40 leading-relaxed bg-white/[0.02] border-t border-white/[0.04]">
+                <p className="px-3 py-3 text-xs text-fg-40 leading-relaxed bg-ink/[0.02] border-t border-ink/[0.04]">
                   {section.content}
                 </p>
               </motion.div>

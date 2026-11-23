@@ -44,8 +44,8 @@ export default function PathDrawing() {
             onClick={() => { setShape(s as keyof typeof PATHS); setKey((k) => k + 1); }}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               shape === s
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {s}

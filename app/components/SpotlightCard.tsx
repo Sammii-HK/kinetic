@@ -21,7 +21,7 @@ function Card({ title, description }: { title: string; description: string }) {
     <div
       ref={ref}
       onMouseMove={handleMouseMove}
-      className="relative rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 overflow-hidden group cursor-default"
+      className="relative rounded-xl border border-ink/[0.08] bg-ink/[0.03] p-4 overflow-hidden group cursor-default"
     >
       <motion.div
         className="absolute w-40 h-40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
@@ -33,8 +33,8 @@ function Card({ title, description }: { title: string; description: string }) {
           marginTop: -80,
         }}
       />
-      <h4 className="text-sm font-medium text-white/80 relative">{title}</h4>
-      <p className="text-xs text-white/40 mt-1.5 leading-relaxed relative">{description}</p>
+      <h4 className="text-sm font-medium text-fg-80 relative">{title}</h4>
+      <p className="text-xs text-fg-40 mt-1.5 leading-relaxed relative">{description}</p>
     </div>
   );
 }
@@ -42,7 +42,7 @@ function Card({ title, description }: { title: string; description: string }) {
 export default function SpotlightCard() {
   return (
     <div className="w-full h-full flex flex-col gap-3 p-4">
-      <p className="text-xs text-white/30 text-center">Hover to reveal the spotlight</p>
+      <p className="text-xs text-fg-30 text-center">Hover to reveal the spotlight</p>
       <Card
         title="Spring animations"
         description="Physics-based motion with configurable stiffness, damping, and mass."

@@ -47,7 +47,7 @@ export default function CountdownRing() {
             cy="50"
             r="45"
             fill="none"
-            stroke="rgba(255,255,255,0.05)"
+            style={{ stroke: "var(--track)" }}
             strokeWidth="4"
           />
           <motion.circle
@@ -69,7 +69,7 @@ export default function CountdownRing() {
           </defs>
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <motion.span className="text-3xl font-bold text-white/80 tabular-nums">
+          <motion.span className="text-3xl font-bold text-fg-80 tabular-nums">
             {display}
           </motion.span>
         </div>
@@ -79,13 +79,13 @@ export default function CountdownRing() {
         <button
           onClick={start}
           disabled={running}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70 disabled:opacity-30"
+          className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70 disabled:opacity-30"
         >
           Start
         </button>
         <button
           onClick={reset}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70"
+          className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70"
         >
           Reset
         </button>
@@ -102,8 +102,8 @@ export default function CountdownRing() {
             }}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               duration === d
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {d}s

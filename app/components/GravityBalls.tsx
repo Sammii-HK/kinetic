@@ -34,19 +34,19 @@ export default function GravityBalls() {
       <div className="flex gap-2 justify-center">
         <button
           onClick={drop}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70"
+          className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70"
         >
           Drop balls
         </button>
         <button
           onClick={clear}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white/40"
+          className="text-xs px-3 py-1.5 rounded-full bg-ink/5 hover:bg-ink/10 transition-colors text-fg-40"
         >
           Clear
         </button>
       </div>
 
-      <div className="flex-1 relative overflow-hidden rounded-lg border border-white/[0.06] bg-white/[0.02]">
+      <div className="flex-1 relative overflow-hidden rounded-lg border border-ink/[0.06] bg-ink/[0.02]">
         {balls.map((ball) => (
           <motion.div
             key={ball.id}
@@ -55,8 +55,8 @@ export default function GravityBalls() {
               width: ball.size,
               height: ball.size,
               left: `${ball.x}%`,
-              backgroundColor: `hsl(${ball.hue}, 70%, 60%)`,
-              boxShadow: `0 0 12px hsla(${ball.hue}, 70%, 60%, 0.3)`,
+              backgroundColor: `hsl(${ball.hue}, 70%, var(--tone-60))`,
+              boxShadow: `0 0 12px hsla(${ball.hue}, 70%, var(--tone-60), 0.3)`,
               bottom: 0,
             }}
             initial={{ bottom: "100%", scaleX: 1, scaleY: 1 }}
@@ -110,7 +110,7 @@ export default function GravityBalls() {
         ))}
 
         {balls.length === 0 && (
-          <p className="absolute inset-0 flex items-center justify-center text-xs text-white/20">
+          <p className="absolute inset-0 flex items-center justify-center text-xs text-fg-20">
             Click drop to release balls
           </p>
         )}

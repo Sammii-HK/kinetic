@@ -61,11 +61,11 @@ export default function TextScramble() {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-6 p-4">
-      <div className="text-4xl font-mono font-bold text-white/90 h-12 flex items-center">
+      <div className="text-4xl font-mono font-bold text-fg-90 h-12 flex items-center">
         {display.split("").map((char, i) => (
           <span
             key={i}
-            className={char !== WORDS[wordIndex][i] ? "text-white/30" : ""}
+            className={char !== WORDS[wordIndex][i] ? "text-fg-30" : ""}
           >
             {char}
           </span>
@@ -80,8 +80,8 @@ export default function TextScramble() {
             disabled={scrambling}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors disabled:opacity-30 ${
               wordIndex === i
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {word}
@@ -92,7 +92,7 @@ export default function TextScramble() {
       <button
         onClick={scramble}
         disabled={scrambling}
-        className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70 disabled:opacity-30"
+        className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70 disabled:opacity-30"
       >
         Replay
       </button>

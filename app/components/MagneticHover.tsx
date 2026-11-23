@@ -32,7 +32,7 @@ function MagneticButton({ label, colour }: { label: string; colour: string }) {
       style={{ x: springX, y: springY }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
-      className="px-6 py-3 rounded-xl cursor-pointer text-white font-medium text-sm border border-white/10 select-none"
+      className="px-6 py-3 rounded-xl cursor-pointer text-ink font-medium text-sm border border-ink/10 select-none"
       role="button"
       tabIndex={0}
     >
@@ -56,7 +56,7 @@ export default function MagneticHover() {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-5 p-4">
-      <p className="text-xs text-white/30">Move your cursor near the buttons</p>
+      <p className="text-xs text-fg-30">Move your cursor near the buttons</p>
       <div className="grid grid-cols-2 gap-4">
         {buttons.map((b) => (
           <MagneticButton key={b.label} {...b} />

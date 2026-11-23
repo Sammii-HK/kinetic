@@ -43,8 +43,8 @@ export default function StaggerReveal() {
             onClick={() => { setVariant(v); setKey((k) => k + 1); }}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               variant === v
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {v}
@@ -52,7 +52,7 @@ export default function StaggerReveal() {
         ))}
         <button
           onClick={() => setKey((k) => k + 1)}
-          className="text-xs px-2.5 py-1 rounded-full bg-white/5 text-white/40 hover:bg-white/10 transition-colors ml-auto"
+          className="text-xs px-2.5 py-1 rounded-full bg-ink/5 text-fg-40 hover:bg-ink/10 transition-colors ml-auto"
         >
           Replay
         </button>
@@ -76,15 +76,15 @@ export default function StaggerReveal() {
                 key={item}
                 variants={current}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06]"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-ink/[0.04] border border-ink/[0.06]"
               >
                 <div
                   className="w-2 h-2 rounded-full shrink-0"
                   style={{
-                    backgroundColor: `hsl(${(i * 45) % 360}, 70%, 60%)`,
+                    backgroundColor: `hsl(${(i * 45) % 360}, 70%, var(--tone-60))`,
                   }}
                 />
-                <span className="text-sm text-white/70">{item}</span>
+                <span className="text-sm text-fg-70">{item}</span>
               </motion.div>
             ))}
           </motion.div>

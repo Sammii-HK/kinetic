@@ -61,7 +61,7 @@ function Flip({
 export default function FlipCard() {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-4">
-      <p className="text-xs text-white/30">Click to flip</p>
+      <p className="text-xs text-fg-30">Click to flip</p>
       <div className="flex gap-2 flex-wrap justify-center">
         {CARDS.map((card) => (
           <Flip key={card.front} {...card} />

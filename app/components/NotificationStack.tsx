@@ -54,7 +54,7 @@ export default function NotificationStack() {
     <div className="w-full h-full flex flex-col items-center p-4 gap-4">
       <button
         onClick={add}
-        className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70 shrink-0"
+        className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70 shrink-0"
       >
         Add sample notification
       </button>
@@ -71,13 +71,13 @@ export default function NotificationStack() {
               exit={{ opacity: 0, x: 200, transition: { duration: 0.2 } }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
               onClick={() => dismiss(toast.id)}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/[0.06] border border-white/[0.08] cursor-pointer hover:bg-white/[0.08] transition-colors"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-ink/[0.06] border border-ink/[0.08] cursor-pointer hover:bg-ink/[0.08] transition-colors"
             >
               <div
                 className="w-2 h-2 rounded-full shrink-0"
-                style={{ backgroundColor: `hsl(${toast.hue}, 70%, 60%)` }}
+                style={{ backgroundColor: `hsl(${toast.hue}, 70%, var(--tone-60))` }}
               />
-              <span className="text-sm text-white/70 flex-1">
+              <span className="text-sm text-fg-70 flex-1">
                 {toast.message}
               </span>
               <X size={14} aria-hidden />
@@ -86,7 +86,7 @@ export default function NotificationStack() {
         </AnimatePresence>
 
         {toasts.length === 0 && (
-          <p className="text-xs text-white/20 text-center mt-8">
+          <p className="text-xs text-fg-20 text-center mt-8">
             No notifications
           </p>
         )}

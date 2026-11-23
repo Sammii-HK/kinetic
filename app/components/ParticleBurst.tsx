@@ -60,7 +60,7 @@ export default function ParticleBurst() {
       onClick={burst}
     >
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <p className="text-xs text-white/30">
+        <p className="text-xs text-fg-30">
           Click anywhere or press Enter for particles
         </p>
       </div>
@@ -75,7 +75,7 @@ export default function ParticleBurst() {
               top: p.y,
               width: p.size,
               height: p.size,
-              backgroundColor: `hsl(${p.hue}, 80%, 65%)`,
+              backgroundColor: `hsl(${p.hue}, 80%, var(--tone-65))`,
             }}
             initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
             animate={{

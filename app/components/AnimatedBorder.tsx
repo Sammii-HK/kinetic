@@ -25,9 +25,9 @@ export default function AnimatedBorder() {
           animate={{ rotate: 360 }}
           transition={{ duration: speed, repeat: Infinity, ease: "linear" }}
         />
-        <div className="relative rounded-[14px] bg-zinc-950 px-8 py-6 flex flex-col items-center gap-2">
-          <span className="text-white/80 text-sm font-medium">Animated border</span>
-          <span className="text-white/30 text-xs">Rotating conic gradient</span>
+        <div className="relative rounded-[14px] bg-well px-8 py-6 flex flex-col items-center gap-2">
+          <span className="text-fg-80 text-sm font-medium">Animated border</span>
+          <span className="text-fg-30 text-xs">Rotating conic gradient</span>
         </div>
       </div>
 
@@ -38,8 +38,8 @@ export default function AnimatedBorder() {
             onClick={() => setStyle(i)}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               style === i
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {s.label}
@@ -58,8 +58,8 @@ export default function AnimatedBorder() {
             onClick={() => setSpeed(s.value)}
             className={`text-xs px-2.5 py-1 rounded-full transition-colors ${
               speed === s.value
-                ? "bg-white/20 text-white"
-                : "bg-white/5 text-white/40 hover:bg-white/10"
+                ? "bg-ink/20 text-ink"
+                : "bg-ink/5 text-fg-40 hover:bg-ink/10"
             }`}
           >
             {s.label}

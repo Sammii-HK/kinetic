@@ -94,7 +94,7 @@ export default function GestureCards() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-white/30 text-sm"
+            className="text-fg-30 text-sm"
           >
             All gone!
           </motion.p>
@@ -108,7 +108,7 @@ export default function GestureCards() {
         {!!cards.length && (
           <button
             onClick={() => dismiss(cards[0].id)}
-            className="text-xs px-3 py-1.5 rounded-full bg-white/10"
+            className="text-xs px-3 py-1.5 rounded-full bg-ink/10"
           >
             Dismiss top card
           </button>
@@ -116,7 +116,7 @@ export default function GestureCards() {
         {cards.length < CARDS.length && (
           <button
             onClick={reset}
-            className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors text-white/70"
+            className="text-xs px-3 py-1.5 rounded-full bg-ink/10 hover:bg-ink/15 transition-colors text-fg-70"
           >
             Reset
           </button>
