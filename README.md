@@ -255,4 +255,4 @@ Bug reports and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.m
 
 [MIT](LICENSE) © 2026 Sammii Kellow.
 
-The licence covers this project's own code. Dependencies keep their own licences. The Next.js and Vercel logos in `public/` and the Vercel mark in `app/favicon.ico` come from the Create Next App template; they are trademarks of Vercel and are not covered. Framer Motion is a separate project; Kinetic is not affiliated with it.
+The licence covers this project's own code. Dependencies keep their own licences. The Next.js and Vercel logos in `public/` come from the Create Next App template; they are trademarks of Vercel and are not covered. Framer Motion is a separate project; Kinetic is not affiliated with it.
